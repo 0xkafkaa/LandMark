@@ -21,19 +21,17 @@ struct LanmarkRow: View {
                 .shadow(radius: 7)
             Text(landmark.name)
             Spacer()
+            if(landmark.isFavorite){
+                Image(systemName: "star.fill")
+                    .foregroundStyle(.yellow)
+            }
         }
     }
 }
 
-#Preview("Turtle Rock") {
-    LanmarkRow(landmark: landmarks[0])
-}
-
-#Preview("Silver Salmon") {
-    LanmarkRow(landmark: landmarks[1])
-}
 
 #Preview("Grouped View"){
+    let landmarks = ModelData().landmarks
     Group {
         LanmarkRow(landmark: landmarks[2])
         LanmarkRow(landmark: landmarks[3])
